@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="stylesheet" href="./css/style.css">
+  <script src="./lib/Vue/vue.global.js"></script>
+  <script src="./js/app.js" defer></script>
+  
+  <title>To-do-App</title>
+</head>
+<body>
+
+<main>
+<div id="aufgabenApp">
+  <h1>To-do-Liste von Stevan Aleksandrov</h1>
+
+  <p>
+  <label for="neueAufgabe">Weitere Aufgaben</label>
+  <input id="neueAufgabe" type="text" v-model="neueAufgabe">
+ <button class="hinzu" @click="aufgabeHinzu">hinzufügen</button>
+ </p>
+
+ <h2>Alle Aufgaben ({{ aufgaben.length }})</h2>
+
+ <ul id="alleAufgaben">
+
+<li v-for="(aufgabe,index) in aufgaben" :key="index" :class="{
+'abgeschlossen' : aufgabe.fertig}">
+  <p>{{ aufgabe.beschreibung }}</p>
+
+  <button class="erledigtWechseln" @click="erledigtWechseln(index)" > &#10003; </button> 
+  <button class="loeschen" @click="loeschen(index)">X</button>
+</li>
+ </ul>
+
+ <h2>Noch tun({{ nichterledigt.length }})</h2>
+ <ul id="nochTun">
+<li v-for="(aufgabe,i) in nichterledigt" :key="i">
+  <p>{{aufgabe.beschreibung}}</p>
+</li>
+ </ul>
+
+<h2>Bereits erledigt ({{ erledigt.length }})</h2>
+<ul id="bereitsErledigt">
+  <li v-for="(aufgabe,i) in erledigt" :key="i" class="abgeschlossen">
+    <p>{{ aufgabe.beschreibung }}</p> </li>
+</ul>
+</div>
+</main> 
+
+</body>
+</html>
+
